@@ -13,19 +13,20 @@ Target board: Digilent Arty A7-35T (Artix-7). Tools: Vivado, SystemVerilog + VHD
 | Milestone | Scope | State |
 | --- | --- | --- |
 | M1 | Async FIFO (Gray pointers) + self-checking random testbench | Done |
-| M2 | CRC32 (VHDL, 8 bit/clk) + MAC RX/TX | In progress (CRC32 done, MAC RX in progress) |
-| M3 | IPv4/UDP parser + UDP echo | Planned |
+| M2 | CRC32 (VHDL, 8 bit/clk) + MAC RX/TX (MII) | Done |
+| M3 | IPv4/UDP parser + UDP echo | Next |
 | M4 | Run on board, PC ping-pong via Python | Planned |
 | M5 | Trigger, latency counter, cut-through | Planned |
 
 ## Layout
 
 ```
-rtl/   async_fifo.sv, crc32_byte.vhd, crc32_eth.vhd, mac_rx_mii.sv (WIP)
+rtl/   async_fifo.sv, crc32_byte.vhd, crc32_eth.vhd, mac_rx_mii.sv, mac_tx_mii.sv
 tb/    tb_async_fifo.sv
 ```
 
 ## Notes
 - `async_fifo.sv`: dual-clock FIFO with Gray-coded pointers and 2-FF synchronizers (CDC).
 - `crc32_byte.vhd` / `crc32_eth.vhd`: Ethernet CRC-32, one byte per clock, generic polynomial.
-- `mac_rx_mii.sv`: MII receive path, work in progress.
+- `mac_rx_mii.sv`: MII receive path, byte stream out (`m_data/m_valid/m_sof/m_eof/m_good`); FCS stays in the stream to keep latency low.
+- `mac_tx_mii.sv`: MII transmit path with valid/ready input, preamble + SFD, zero padding to 60 bytes, FCS, 24-nibble IFG.
