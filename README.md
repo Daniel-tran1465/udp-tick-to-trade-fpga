@@ -14,14 +14,14 @@ Target board: Digilent Arty A7-35T (Artix-7). Tools: Vivado, SystemVerilog + VHD
 | --- | --- | --- |
 | M1 | Async FIFO (Gray pointers) + self-checking random testbench | Done |
 | M2 | CRC32 (VHDL, 8 bit/clk) + MAC RX/TX (MII) | Done |
-| M3 | IPv4/UDP parser + UDP echo | Next |
+| M3 | IPv4/UDP parser + UDP echo | In progress (udp_rx_parser.sv) |
 | M4 | Run on board, PC ping-pong via Python | Planned |
 | M5 | Trigger, latency counter, cut-through | Planned |
 
 ## Layout
 
 ```
-rtl/   async_fifo.sv, crc32_byte.vhd, crc32_eth.vhd, mac_rx_mii.sv, mac_tx_mii.sv
+rtl/   async_fifo.sv, crc32_byte.vhd, crc32_eth.vhd, mac_rx_mii.sv, mac_tx_mii.sv, udp_rx_parser.sv
 tb/    tb_async_fifo.sv
 ```
 
