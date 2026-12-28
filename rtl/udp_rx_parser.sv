@@ -46,7 +46,7 @@ always_ff @(posedge clk or negedge rst_n) begin
         idx <= '0;
     end else if (s_valid) begin
         prev <= s_data;
-        if(idx < 11'h7FF)idx <= i + 1;
+        if(s_sof || (idx < 11'h7FF)) idx <= i + 1;
     end
 end
 
