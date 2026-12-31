@@ -40,6 +40,9 @@ logic [15:0] n_total;
 logic [7:0] hdr_byte;
 logic [7:0] cur_byte;
 
+logic [15:0] pay_len_q;
+logic len_ok;
+
 logic [15:0] tl;
 logic [15:0] tl_r;
 logic [15:0] tl_q;
@@ -49,7 +52,7 @@ logic [16:0] f1;
 logic [15:0] fold;
 logic [15:0] csum_calc;
 
-assign accept = f_done && f_ok && (curr_st == IDLE) && (pay_cnt == (udp_len-8));
+assign accept = f_done && f_ok && (curr_st == IDLE) && len_ok;
 assign fifo_winc = (curr_st == SEND) && !fifo_wfull;
 assign fifo_wdata = {(j == (n_total-1)), cur_byte};
 assign busy = (curr_st == SEND);
@@ -61,9 +64,13 @@ always_ff @(posedge clk or negedge rst_n) begin
     if(!rst_n) begin
         tl_q <= 0;
         s_q <= 0;
+        pay_len_q <= 0;
+        len_ok <= 0;
     end else begin
         tl_q <= tl;
         s_q <= s;
+        pay_len_q <= udp_len - 16'd8;
+        len_ok <= (pay_cnt == pay_len_q);
     end
 end
 

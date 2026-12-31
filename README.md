@@ -21,8 +21,9 @@ Target board: Digilent Arty A7-35T (Artix-7). Tools: Vivado, SystemVerilog + VHD
 ## Layout
 
 ```
-rtl/   async_fifo.sv, crc32_byte.vhd, crc32_eth.vhd, mac_rx_mii.sv, mac_tx_mii.sv, udp_rx_parser.sv, udp_echo.sv, udp_echo_top.sv, rst_sync.sv
-tb/    tb_async_fifo.sv
+rtl/          async_fifo.sv, crc32_byte.vhd, crc32_eth.vhd, mac_rx_mii.sv, mac_tx_mii.sv, udp_rx_parser.sv, udp_echo.sv, udp_echo_top.sv, rst_sync.sv, price_trigger.sv, order_builder.sv
+tb/          tb_async_fifo.sv, tb_udp_echo_top.sv (+ .mem vectors from a Python golden model, read from the working dir)
+constraints/ timing.xdc
 ```
 
 ## Notes
